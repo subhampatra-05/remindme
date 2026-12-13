@@ -1,0 +1,244 @@
+@import "tailwindcss";
+
+/* ── Safe Light ── surface derived from a Gralab timer under a Kodak safelight ── */
+
+:root {
+  --ink: #0c0b0a;
+  --plate: #16130f;
+  --edge: #2a241e;
+  --lamp: #ff6a13;
+  --lamp-soft: #ffb067;
+  --lamp-deep: #7a2e06;
+  --phosphor: #a8e063;
+  --bone: #ede4d8;
+  --mute: #8a817a;
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background: var(--ink);
+}
+
+body {
+  margin: 0;
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--bone);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+.serif {
+  font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* engraved micro-label */
+.engraved {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+/* ── surfaces ── */
+.plate {
+  position: relative;
+  isolation: isolate;
+  background-color: #16130f;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.4));
+  border: 1px solid var(--edge);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    inset 0 -18px 40px rgba(0, 0, 0, 0.6),
+    0 24px 60px rgba(0, 0, 0, 0.7);
+}
+
+.screw {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 32% 30%, #6b6157, #241f1a 70%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+.screw::after {
+  content: "";
+  position: absolute;
+  inset: 4px 2px;
+  border-top: 1px solid rgba(0, 0, 0, 0.75);
+  transform: rotate(28deg);
+}
+
+/* ── receipt tape ── */
+.tape {
+  position: relative;
+  background: linear-gradient(180deg, #f3ece1, #e6dccd);
+  color: #16130f;
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.65);
+}
+.tape::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -11px;
+  height: 12px;
+  background-image:
+    linear-gradient(45deg, transparent 33.4%, #e6dccd 33.4%, #e6dccd 66.6%, transparent 66.6%),
+    linear-gradient(-45deg, transparent 33.4%, #e6dccd 33.4%, #e6dccd 66.6%, transparent 66.6%);
+  background-size: 18px 24px;
+  background-repeat: repeat-x;
+}
+.tape-perf {
+  background-image: radial-gradient(circle, rgba(22, 19, 15, 0.55) 1.6px, transparent 1.7px);
+  background-size: 14px 14px;
+  background-position: center;
+}
+
+/* ── knobs & controls ── */
+.btn-lamp {
+  background: linear-gradient(180deg, #ff8338, #e8560a);
+  color: #14100c;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.28),
+    0 10px 30px rgba(255, 106, 19, 0.28);
+  transition: transform 120ms ease, filter 120ms ease, box-shadow 120ms ease;
+}
+.btn-lamp:hover {
+  filter: brightness(1.08);
+}
+.btn-lamp:active {
+  transform: translateY(2px);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.btn-ghost {
+  border: 1px solid var(--edge);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.3));
+  transition: border-color 120ms ease, color 120ms ease, background 120ms ease;
+}
+.btn-ghost:hover {
+  border-color: #5b5148;
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--lamp);
+  outline-offset: 2px;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--lamp) var(--fill, 60%), #2a241e var(--fill, 60%));
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 32% 30%, #ffd0a8, #ff6a13 72%);
+  border: 1px solid #1a1510;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border: 1px solid #1a1510;
+  border-radius: 999px;
+  background: #ff6a13;
+}
+
+/* ── motion ── */
+@keyframes safelight-flood {
+  0%,
+  100% {
+    opacity: 0.14;
+  }
+  50% {
+    opacity: 0.42;
+  }
+}
+@keyframes strobe-dial {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 6px rgba(255, 106, 19, 0.55));
+    opacity: 1;
+  }
+  50% {
+    filter: drop-shadow(0 0 34px rgba(255, 106, 19, 1));
+    opacity: 0.62;
+  }
+}
+@keyframes slam {
+  0% {
+    transform: translateY(110%);
+  }
+  62% {
+    transform: translateY(-6px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes led-breathe {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 10px currentColor;
+  }
+  50% {
+    opacity: 0.45;
+    box-shadow: 0 0 3px currentColor;
+  }
+}
+@keyframes tape-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.flood {
+  animation: safelight-flood 900ms ease-in-out infinite;
+}
+.strobe {
+  animation: strobe-dial 700ms steps(2, end) infinite;
+}
+.slam {
+  animation: slam 460ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+.led-on {
+  animation: led-breathe 1.8s ease-in-out infinite;
+}
+.tape-in {
+  animation: tape-in 320ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flood,
+  .strobe,
+  .slam,
+  .led-on,
+  .tape-in {
+    animation: none !important;
+  }
+}
